@@ -14,6 +14,8 @@ export class CounterOutputComponent {
 
   constructor(private store: Store<{ counter: number }>) {
     this.counter$ = this.store.select((state: { counter: number }) => state.counter);
+    // this.counter$ = this.store.select('counter');
+
   }
 
   
