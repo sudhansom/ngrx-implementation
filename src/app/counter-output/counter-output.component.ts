@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
+import { selectCounter, selectDoubleCounter } from 'src/store/counter.selectors';
 
 
 @Component({
@@ -10,11 +11,12 @@ import { Observable } from 'rxjs';
 })
 export class CounterOutputComponent {
   counter$: Observable<number>;
+  doubleCounter$: Observable<number>;
 
 
   constructor(private store: Store<{ counter: number }>) {
-    this.counter$ = this.store.select((state: { counter: number }) => state.counter);
-    // this.counter$ = this.store.select('counter');
+    this.counter$ = this.store.select(selectCounter);
+    this.doubleCounter$ = this.store.select(selectDoubleCounter);
 
   }
 
