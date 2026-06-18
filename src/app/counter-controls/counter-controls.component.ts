@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 import { Store } from '@ngrx/store';
-import { decrement, reset } from 'src/store/counter.actions';
+import { decrement, set } from 'src/store/counter.actions';
 import { increment } from 'src/store/counter.actions';
 
 @Component({
@@ -20,6 +20,6 @@ export class CounterControlsComponent {
     this.store.dispatch(decrement({ value: 1 }));
   }
   reset() {
-    this.store.dispatch(reset());
+    this.store.dispatch(set({value: 0}));
   }
 }
